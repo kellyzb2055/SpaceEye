@@ -16,6 +16,9 @@ on:
       - "v*"
       - "win-*"
 
+permissions:
+  contents: write
+
 jobs:
   test-core:
     name: Core tests (Linux)
@@ -62,3 +65,15 @@ jobs:
             rust/target/x86_64-pc-windows-msvc/release/spaceeye.exe
             rust/target/x86_64-pc-windows-msvc/debug/spaceeye.exe
           if-no-files-found: error
+      - name: Prepare Release asset
+        if: startsWith(github.ref, 'refs/tags/')
+        working-directory: .
+        run: |
+          Copy-Item "rust/target/x86_64-pc-windows-msvc/release/spaceeye.exe" "SpaceEye-${{ github.ref_name }}-win11-x64.exe"
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SpaceEye ${{ github.ref_name }}
+          generate_release_notes: true
+          files: SpaceEye-${{ github.ref_name }}-win11-x64.exe
