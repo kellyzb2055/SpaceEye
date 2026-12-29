@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/spaceeye-core",
+    "crates/spaceeye-win",
+]
+
+[workspace.package]
+version = "3.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["SpaceEye Contributors"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = "z"
